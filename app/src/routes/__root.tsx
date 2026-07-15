@@ -1,15 +1,12 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
   Outlet,
-  Link,
   createRootRouteWithContext,
   useRouter,
   HeadContent,
   Scripts,
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
-import { button } from "@higgsfield/quanta/button";
-import { NotFound } from "@higgsfield/quanta/not-found";
 
 import appCss from "../styles.css?url";
 import { reportHiggsfieldError } from "../lib/higgsfield-error-reporting";
@@ -21,8 +18,8 @@ import appMetaJson from "../app-meta.json";
 declare const __HF_DESIGN_INSPECTOR__: boolean;
 
 // Built-in defaults for any field that isn't set in app-meta.json.
-const DEFAULT_TITLE = "Higgsfield App";
-const DEFAULT_DESCRIPTION = "Higgsfield Generated Project";
+const DEFAULT_TITLE = "Meridiana";
+const DEFAULT_DESCRIPTION = "Lino, rafia y algodón para las horas de más luz.";
 
 type AppMeta = {
   og_title?: string | null;
@@ -77,12 +74,12 @@ function buildHead(meta: AppMeta) {
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title },
       { name: "description", content: description },
-      { name: "author", content: "Higgsfield" },
+      { name: "theme-color", content: "#e8eaee" },
       { property: "og:title", content: title },
       { property: "og:description", content: description },
       { property: "og:type", content: "website" },
+      { property: "og:locale", content: "es_ES" },
       { name: "twitter:card", content: ogImage ? "summary_large_image" : "summary" },
-      { name: "twitter:site", content: "@Higgsfield" },
       ...(ogImage
         ? [
             { property: "og:image", content: ogImage },
@@ -95,24 +92,37 @@ function buildHead(meta: AppMeta) {
     ],
     links: [
       { rel: "stylesheet", href: appCss },
-      ...(favicon ? [{ rel: "icon", href: favicon }] : []),
+      { rel: "manifest", href: "/site.webmanifest" },
+      { rel: "icon", href: "/favicon.ico", sizes: "any" },
+      { rel: "icon", type: "image/png", sizes: "16x16", href: "/assets/favicon-16.png" },
+      { rel: "apple-touch-icon", sizes: "180x180", href: "/assets/apple-touch-icon.png" },
+      ...(favicon ? [{ rel: "icon", type: "image/png", sizes: "32x32", href: favicon }] : []),
     ],
   };
 }
 
+// The 404 and error screens are functional chrome, not marketing surfaces, so
+// they stay outside the brief's CTA inventory and carry their own plain
+// treatment rather than borrowing a section CTA's garment.
 function NotFoundComponent() {
   return (
-    <div className="flex min-h-dvh items-center justify-center bg-q-background-primary px-4">
-      <NotFound
-        className="mx-auto max-w-md"
-        icon={<span className="text-q-title-md-semi-bold text-q-text-primary">404</span>}
-        title="Page not found"
-        subtitle="The page you're looking for doesn't exist or has been moved."
+    <div className="flex min-h-dvh flex-col items-center justify-center px-6 text-center">
+      <p className="font-display text-[7rem] leading-none tracking-tighter text-ultramarine">
+        14:00
+      </p>
+      <h1 className="mt-4 font-display text-2xl tracking-tight">
+        Esta hora no existe
+      </h1>
+      <p className="mt-2 max-w-[42ch] text-base leading-relaxed text-ink/60">
+        La página que buscas no está en el cuadrante. Vuelve a la portada y
+        empieza de nuevo.
+      </p>
+      <a
+        href="/"
+        className="mt-8 border-b border-ink pb-1 text-sm tracking-wide uppercase transition-colors hover:border-ultramarine hover:text-ultramarine"
       >
-        <Link to="/" className={button({ variant: "primary", size: "md" }, "mt-3")}>
-          Go home
-        </Link>
-      </NotFound>
+        Volver a la portada
+      </a>
     </div>
   );
 }
@@ -125,24 +135,29 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
   }, [error]);
 
   return (
-    <div className="flex min-h-dvh items-center justify-center bg-q-background-primary px-4">
+    <div className="flex min-h-dvh items-center justify-center px-6">
       <div className="max-w-md text-center">
-        <h1 className="text-q-title-lg-semi-bold text-q-text-primary">This page didn't load</h1>
-        <p className="mt-2 text-q-body-sm-regular text-q-text-secondary">
-          Something went wrong on our end. You can try refreshing or head back home.
+        <h1 className="font-display text-3xl tracking-tight">
+          Esta página no cargó
+        </h1>
+        <p className="mt-2 text-base leading-relaxed text-ink/60">
+          Algo falló por nuestro lado. Puedes reintentar o volver a la portada.
         </p>
-        <div className="mt-4 flex flex-wrap justify-center gap-2">
+        <div className="mt-6 flex flex-wrap justify-center gap-6">
           <button
             onClick={() => {
               router.invalidate();
               reset();
             }}
-            className={button({ variant: "primary", size: "md" })}
+            className="bg-ultramarine px-6 py-3 text-sm tracking-wide text-chalk-lit uppercase transition-colors hover:bg-ultramarine-deep active:scale-[0.98]"
           >
-            Try again
+            Reintentar
           </button>
-          <a href="/" className={button({ variant: "outline", size: "md" })}>
-            Go home
+          <a
+            href="/"
+            className="border-b border-ink pb-1 text-sm tracking-wide uppercase transition-colors hover:border-ultramarine hover:text-ultramarine"
+          >
+            Volver a la portada
           </a>
         </div>
       </div>
@@ -161,14 +176,13 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" data-theme="default-dark" style={{ colorScheme: "dark" }}>
-      {/* Marketplace apps are permanently dark: data-theme is pinned on <html>
-          above. Do not add quanta's bootstrapScript/ThemeController, a theme
-          toggle, or a light mode. */}
+    <html lang="es" style={{ colorScheme: "light" }}>
+      {/* MERIDIANA is a standalone `type: "website"` build: no Quanta, no
+          data-theme, no dark pin. One theme, page-wide, from styles.css. */}
       <head>
         <HeadContent />
       </head>
-      <body className="bg-q-background-primary text-q-text-primary">
+      <body className="bg-chalk font-body text-ink antialiased">
         {children}
         <Scripts />
       </body>

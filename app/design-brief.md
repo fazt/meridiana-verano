@@ -52,20 +52,37 @@ no brass, no amber, no graphite.
 ## Tier-1 technique
 
 **B2 — Grade-shift interaction pair.** Two renders of the SAME hero composition:
-one in deep pre-dawn shade with an ultramarine cast, one under full noon sun with
-a hard cast shadow. A pointer-driven radial mask crossfades between them, so
-moving the cursor sweeps the sun across the garment.
+one under full noon sun on a bleached limewash wall, one with the sun gone and
+the wall fallen to deep ultramarine shade. The sunlit grade is the base; the
+shaded grade rides on top through a pointer-driven radial mask, so a pool of
+shade follows the visitor's pointer across the wall.
 
-**Why this spine:** the site is an instrument that measures the sun, and this
-mechanic hands the visitor the sun itself. Their input IS the light source, and
-the product visibly changes character under it. The mechanic is the subject.
+**Direction (revised in Phase 3, was: shade base with a sun spotlight).** Two
+reasons to invert it. First, contrast: the hero's ink headline sits bottom-left
+over the wall, and a shade base puts ink type on `#161f6b`, which fails WCAG AA.
+With a sunlit base the type always has bleached chalk behind it, exactly as
+board 1 draws it. Second, concept: with the pointer casting the shadow rather
+than the light, the visitor becomes the GNOMON, and the mechanic states the
+headline back verbatim. "El verano se mide por su sombra" is the shadow they are
+dragging.
+
+**Why this spine:** the site is an instrument that measures the sun by reading
+its shadow, and this mechanic hands the visitor the shadow-caster. Their input IS
+the gnomon, and the garment visibly changes character as the shade crosses it.
+The mechanic is the subject.
+
+**Text-zone clamp (hard).** The pointer maps to `--sx` clamped to 34..96 and
+`--sy` to 22..78, so the pool of shade never reaches the bottom-left type. The
+pool still tracks the pointer everywhere on the hero, so it never reads as dead;
+it simply cannot darken the copy underneath itself.
 
 **Cinema compliance:** an interactive layered-depth technique, driven by user
 input every frame. No autoplay loop anywhere on the page.
 
-**Mobile / reduced-motion degradation:** below `md`, the pointer sweep rebinds to
-scroll progress across the hero (scroll moves the sun). Reduced motion renders the
-sunlit grade, composed and static, with no mask and no pin.
+**Mobile / reduced-motion degradation:** on coarse pointers the sweep rebinds to
+scroll progress across the hero (scroll drags the shade), held to the upper right
+so the bottom-anchored copy stays lit. Reduced motion renders the sunlit grade,
+composed and static, with no mask and no pin.
 
 ## Anti-convergence ledger
 
@@ -137,10 +154,23 @@ site-wide button utility class.
 |---|---|---|---|
 | Nav | Ver la colección | `CtaTick` | compact text with a gnomon tick that casts a shadow on hover |
 | Hero primary | Ver la colección | `CtaSlab` | solid ultramarine slab, light sweep crossing it on hover |
-| Hero secondary | Lookbook | `CtaRule` | hairline underline, the rule extends like a meridian line on hover |
-| Product card | Añadir | `CtaGhost` | 1px ink stroke, reveals on card hover, fills ink on press |
+| Hero secondary | Lookbook | `CtaBracket` | viewfinder brackets, cut like hour marks, close around the label on hover |
 | Lookbook frame | Ver look | `CtaFramed` | framed block over image on a scrim that holds AA contrast |
 | Newsletter | Suscribirme | `CtaInline` | inline submit inside the field, chalk on ultramarine |
+
+**Rationed-garment budget (revised in Phase 3).** The catalog rations the
+drawing underline, the hover flood-fill, and the framed block to ONE per page
+combined. The first draft of this inventory spent all three, which is a gate
+failure. `CtaFramed` keeps the single allowance, because board 4 draws that
+garment literally. The other two were replaced rather than restyled:
+
+- The hero secondary's drawing underline became `CtaBracket`, a viewfinder from
+  the catalog list, re-expressed as the hour marks cut into a dial.
+- The product card's flood-fill ghost was **removed outright**, not swapped.
+  Board 2 draws no button on the card, there is no cart behind it, and an
+  "Añadir" that adds nothing is a promise the page cannot keep. The card's own
+  surface is the affordance: the image lifts on hover and the whole card is the
+  target. The inventory is five CTAs, not six.
 
 Label discipline: "Ver la colección" is the single browse-intent label, reused in
 nav and hero as the copy rule requires; the garments differ, the words do not.

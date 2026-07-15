@@ -1,28 +1,39 @@
 import { createFileRoute } from "@tanstack/react-router";
 
+import { SmoothScroll } from "../components/site/SmoothScroll";
+import { MeridianRail } from "../components/site/MeridianRail";
+import { Hero } from "../components/site/Hero";
+import { Coleccion } from "../components/site/Coleccion";
+import { Materiales } from "../components/site/Materiales";
+import { Lookbook } from "../components/site/Lookbook";
+import { Accesorios } from "../components/site/Accesorios";
+import { Newsletter } from "../components/site/Newsletter";
+import { SiteFooter } from "../components/site/SiteFooter";
+
 export const Route = createFileRoute("/")({
-  // No title/description here on purpose: the home page inherits the app's
-  // editable page metadata from the root route (set via the marketplace meta
-  // API — title/favicon/og), so a shared link to "/" shows the owner's values.
-  // Add a `head` here only to give a SPECIFIC page its own title/description
-  // (a deeper route's head overrides the root's for that page).
+  // No title/description here on purpose: the home page inherits the site's
+  // metadata from the root route, so a shared link to "/" shows the owner's
+  // values. Add a `head` here only to give a SPECIFIC page its own values.
   component: Index,
 });
 
-// Replace this placeholder. Routes are server-rendered — keep render SSR-safe
-// (no window/document at module top level or during render). See ./README.md.
+// Section order is the contract in app/design-brief.md: image-as-canvas,
+// staggered masonry, off-grid split, horizontal rail, bento, solid CTA block.
+// Six sections, six distinct layout families, no consecutive repeats.
 function Index() {
   return (
-    <div
-      data-higgsfield-blank-page-placeholder="REMOVE_THIS"
-      className="flex min-h-screen flex-col items-center justify-center gap-3 px-6 text-center"
-    >
-      <h1 className="text-2xl font-semibold tracking-tight">
-        Your website will live here.
-      </h1>
-      <p className="text-base text-gray-500">
-        Ask Higgsfield Supercomputer to build it.
-      </p>
-    </div>
+    <>
+      <SmoothScroll />
+      <MeridianRail />
+      <main>
+        <Hero />
+        <Coleccion />
+        <Materiales />
+        <Lookbook />
+        <Accesorios />
+        <Newsletter />
+      </main>
+      <SiteFooter />
+    </>
   );
 }
