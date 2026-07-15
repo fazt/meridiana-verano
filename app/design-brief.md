@@ -132,6 +132,13 @@ sea, cast shadow):
 Six sections, six distinct families, no consecutive repeats. Six distinct anchors.
 Eyebrow budget is ceil(6/3) = 2; one is used.
 
+**Hero text elements (4, at the cap).** Brand strip, headline, subline, CTA row.
+The brand name sits on the empty left half of the wall as painted signage,
+wide-tracked and airy so it reads as identity rather than as a second headline
+competing with the display type below it. It is a brand strip, not an eyebrow,
+so it does not spend from the eyebrow budget. The nav consequently carries the
+monogram alone: the same word stacked twice down one column reads as a mistake.
+
 **Mobile collapse:** grid 3-col → 2-col → 1-col with stagger offsets zeroed below
 `md`; materials split stacks image-over-text; rail becomes swipeable overflow;
 bento collapses to a single column in source order.

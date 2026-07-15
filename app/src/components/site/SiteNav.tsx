@@ -1,8 +1,11 @@
 import { CtaTick } from "./cta/CtaTick";
 
 // Single-line nav, 72px tall at desktop, per the craft floor's ≤80px rule.
-// The wordmark rides the generated monogram; the anchors are plain navigation,
-// and the one CTA garment here is CtaTick.
+// The anchors are plain navigation; the one CTA garment here is CtaTick.
+//
+// Mark only, no wordmark: the hero states the brand name on the wall directly
+// below, and stacking the same word twice down the same column reads as a
+// mistake rather than as identity.
 export function SiteNav() {
   return (
     <header className="absolute inset-x-0 top-0 z-30">
@@ -10,14 +13,11 @@ export function SiteNav() {
         <a href="#top" className="flex items-center gap-3">
           <img
             src="/assets/logo-mark.webp"
-            alt=""
+            alt="Meridiana, ir al inicio"
             width={22}
             height={22}
             className="h-6 w-auto"
           />
-          <span className="font-display text-lg tracking-[0.18em] uppercase">
-            Meridiana
-          </span>
         </a>
 
         <div className="hidden items-center gap-9 text-xs tracking-[0.14em] uppercase md:flex">

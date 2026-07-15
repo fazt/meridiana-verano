@@ -32,21 +32,33 @@ export function Hero() {
 
       <SiteNav />
 
-      <div className="relative mx-auto flex min-h-dvh max-w-[92rem] flex-col justify-end px-6 pt-24 pb-16 md:pb-24 lg:pl-24">
-        <h1 className="max-w-[15ch] font-display text-4xl leading-[0.98] tracking-tighter md:text-6xl">
-          El verano se mide por su sombra
-        </h1>
+      <div className="relative mx-auto flex min-h-dvh max-w-[92rem] flex-col px-6 pt-24 pb-16 md:pb-24 lg:pl-24">
+        {/* The brand name, set on the empty half of the wall like painted
+            signage. Wide-tracked and airy against the headline's tight, dense
+            display below, so the two read as different registers rather than
+            competing for the same job. The re-rolled film keeps this third of
+            the wall clean for the whole scrub, so it never loses its ground. */}
+        <p className="mt-[10vh] font-display text-2xl tracking-[0.38em] uppercase md:mt-[14vh] md:text-4xl">
+          Meridiana
+        </p>
 
-        <div className="mt-8 flex items-center gap-4">
-          <span aria-hidden="true" className="h-px w-12 bg-ultramarine" />
-          <p className="text-base leading-relaxed text-ink/70">
-            Lino, rafia y algodón para las horas de más luz. Colección de verano.
-          </p>
-        </div>
+        <div className="mt-auto">
+          <h1 className="max-w-[15ch] font-display text-4xl leading-[0.98] tracking-tighter md:text-6xl">
+            El verano se mide por su sombra
+          </h1>
 
-        <div className="mt-10 flex flex-wrap items-center gap-x-10 gap-y-6">
-          <CtaSlab href="#coleccion">Ver la colección</CtaSlab>
-          <CtaBracket href="#lookbook">Lookbook</CtaBracket>
+          <div className="mt-8 flex items-center gap-4">
+            <span aria-hidden="true" className="h-px w-12 bg-ultramarine" />
+            <p className="text-base leading-relaxed text-ink/70">
+              Lino, rafia y algodón para las horas de más luz. Colección de
+              verano.
+            </p>
+          </div>
+
+          <div className="mt-10 flex flex-wrap items-center gap-x-10 gap-y-6">
+            <CtaSlab href="#coleccion">Ver la colección</CtaSlab>
+            <CtaBracket href="#lookbook">Lookbook</CtaBracket>
+          </div>
         </div>
       </div>
     </section>
