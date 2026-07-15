@@ -143,6 +143,35 @@ monogram alone: the same word stacked twice down one column reads as a mistake.
 `md`; materials split stacks image-over-text; rail becomes swipeable overflow;
 bento collapses to a single column in source order.
 
+## Routes (added Phase 8)
+
+The site grew from one page to a small catalog. Same brand, same palette, same
+corner language; the home keeps its six-section pipeline and hands off.
+
+| Route | Role |
+|---|---|
+| `/` | The six-section landing page. Shows six of the twelve pieces, then bands out to the catalog. |
+| `/tienda` | The full twelve, with type and material filters and a text search. |
+| `/tienda/$slug` | One piece: both views, the spec, sizes, care, and three more from its own drawer. |
+
+**Filters live in the URL, not in state.** `validateSearch` parses `q`,
+`categoria` and `material`, so the server renders the filtered result on first
+paint, a filtered view is a shareable link, and the back button walks the filter
+history. Verified against the built Worker: `?material=Lino` returns exactly the
+four linen pieces in the server's own HTML, and an impossible combination
+server-renders the composed empty state.
+
+**Static by nature, not fixture data.** A twelve-piece seasonal catalog is
+content, so it is served from `data.ts` and filtered in the route. There is no
+D1 here because there is nothing to persist: no cart, no stock, no accounts.
+
+**Nav variants.** `SiteNav` is one component with two faces: `overlay` on the
+home (mark only, since the hero's wall carries the name) and ruled/in-flow
+everywhere else (wordmark, since nothing else carries it there).
+
+**Site-wide chrome.** `SmoothScroll` and `MeridianRail` moved to `__root`, so
+the catalog cannot drift into feeling like a different site.
+
 ## Asset plan
 
 - **Hero still:** `hero-sun`, the base layer and the scrub's poster.

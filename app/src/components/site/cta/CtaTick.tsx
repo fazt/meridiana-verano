@@ -1,10 +1,12 @@
-// Nav garment. Compact text carrying a gnomon tick that casts a shadow when the
-// sun catches it on hover. One of six distinct CTA garments (design-brief.md).
+import { Link } from "@tanstack/react-router";
 
-export function CtaTick({ href, children }: { href: string; children: string }) {
+// Nav garment. Compact text carrying a gnomon tick that casts a shadow when the
+// sun catches it on hover. One of the brief's distinct CTA garments.
+
+export function CtaTick({ to, children }: { to: string; children: string }) {
   return (
-    <a
-      href={href}
+    <Link
+      to={to}
       className="group relative inline-flex items-center gap-2.5 text-xs tracking-[0.14em] uppercase transition-colors duration-300 hover:text-ultramarine active:translate-y-[1px]"
     >
       <span className="relative inline-block h-3 w-px bg-ink transition-colors duration-300 group-hover:bg-ultramarine">
@@ -16,6 +18,6 @@ export function CtaTick({ href, children }: { href: string; children: string }) 
         />
       </span>
       {children}
-    </a>
+    </Link>
   );
 }

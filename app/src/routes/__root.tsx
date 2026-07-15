@@ -10,6 +10,8 @@ import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportHiggsfieldError } from "../lib/higgsfield-error-reporting";
+import { SmoothScroll } from "../components/site/SmoothScroll";
+import { MeridianRail } from "../components/site/MeridianRail";
 // Page metadata (browser <title>/favicon + social og: tags) committed into the
 // repo by the marketplace meta API and read at BUILD time — no runtime fetch.
 // Editing it via the app settings UI rewrites this file and redeploys the app.
@@ -214,6 +216,12 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
+      {/* Site-wide chrome: the motion rig and the meridian rail belong to every
+          page, not just the home, or the catalog would read as a different
+          site. Both are inert until mounted and both no-op under reduced
+          motion. */}
+      <SmoothScroll />
+      <MeridianRail />
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <Outlet />
     </QueryClientProvider>

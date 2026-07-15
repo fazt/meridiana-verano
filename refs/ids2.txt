@@ -1,0 +1,6 @@
+producto-vestido	1feca890-fb47-4e25-b8e5-7882538b4852
+producto-corto	71c84841-bff0-4dec-913d-163c4420b031
+producto-levante	e978f519-67dc-42ce-8f40-e797dabf3ec6
+producto-sandalia	a0273ba0-a403-47b5-84b3-6e6f3698f62c
+producto-panuelo	f7503204-4cdd-4ef3-80b8-7ee2b3ff24ae
+producto-cinturon	78ab08b2-ed36-4934-90dc-0b732d83c7cb

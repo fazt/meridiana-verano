@@ -54,7 +54,7 @@ export function Lookbook() {
                     decoding="async"
                     className="aspect-3/4 w-full object-cover"
                   />
-                  <CtaFramed href="#coleccion">Ver look</CtaFramed>
+                  <CtaFramed to="/tienda">Ver look</CtaFramed>
                 </div>
               </div>
 

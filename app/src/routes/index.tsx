@@ -1,7 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
 
-import { SmoothScroll } from "../components/site/SmoothScroll";
-import { MeridianRail } from "../components/site/MeridianRail";
 import { Hero } from "../components/site/Hero";
 import { Coleccion } from "../components/site/Coleccion";
 import { Materiales } from "../components/site/Materiales";
@@ -20,11 +18,12 @@ export const Route = createFileRoute("/")({
 // Section order is the contract in app/design-brief.md: image-as-canvas,
 // staggered masonry, off-grid split, horizontal rail, bento, solid CTA block.
 // Six sections, six distinct layout families, no consecutive repeats.
+//
+// SmoothScroll and MeridianRail are mounted in __root, since they are site-wide
+// chrome rather than home-page furniture.
 function Index() {
   return (
     <>
-      <SmoothScroll />
-      <MeridianRail />
       <main>
         <Hero />
         <Coleccion />

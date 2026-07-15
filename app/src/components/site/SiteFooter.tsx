@@ -1,3 +1,5 @@
+import { Link } from "@tanstack/react-router";
+
 // Ruled footer. Carries the remaining three glyphs from the generated icon set
 // as a service strip: hairline rows, not cards.
 
@@ -56,6 +58,7 @@ export function SiteFooter() {
                 height={20}
                 loading="lazy"
                 className="h-5 w-auto"
+                aria-hidden="true"
               />
               <span className="font-display text-base tracking-[0.18em] uppercase">
                 Meridiana
@@ -67,18 +70,34 @@ export function SiteFooter() {
           </div>
 
           <nav className="flex flex-wrap gap-x-8 gap-y-3 text-xs tracking-[0.14em] uppercase">
-            <a href="#coleccion" className="transition-colors hover:text-ultramarine">
+            <Link
+              to="/tienda"
+              search={{}}
+              className="transition-colors hover:text-ultramarine"
+            >
               Colección
-            </a>
-            <a href="#materiales" className="transition-colors hover:text-ultramarine">
+            </Link>
+            <Link
+              to="/"
+              hash="materiales"
+              className="transition-colors hover:text-ultramarine"
+            >
               Materiales
-            </a>
-            <a href="#lookbook" className="transition-colors hover:text-ultramarine">
+            </Link>
+            <Link
+              to="/"
+              hash="lookbook"
+              className="transition-colors hover:text-ultramarine"
+            >
               Lookbook
-            </a>
-            <a href="#newsletter" className="transition-colors hover:text-ultramarine">
+            </Link>
+            <Link
+              to="/"
+              hash="newsletter"
+              className="transition-colors hover:text-ultramarine"
+            >
               Newsletter
-            </a>
+            </Link>
           </nav>
         </div>
 

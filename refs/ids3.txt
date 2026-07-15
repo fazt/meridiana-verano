@@ -1,0 +1,12 @@
+detalle-camisa	d5a87733-1e7f-4efc-bc9e-4d355c162aa4
+detalle-pantalon	45101f93-b047-4385-8442-86bcba5eb8a6
+detalle-camiseta	94d574d9-3a89-4e93-bb19-c8c75ea0668a
+detalle-vestido	4b6188eb-dbe2-4639-bd5d-e09b79e1c3f2
+detalle-corto	1ef514b4-980d-4ef3-bb42-c62e2909fbaf
+detalle-levante	a48d8a15-1590-4665-9f1f-e28f967d0c33
+detalle-sombrero	ce1228ff-e33c-4a60-a4fc-8083d7f96be8
+detalle-gafas	2875317e-5338-4857-87ca-6ecd54db4d97
+detalle-bolso	ff831f2d-8b3f-4cc6-9e65-3bec51266c02
+detalle-sandalia	7ce92e07-ddfa-4b42-9cd7-5d5634aedd9f
+detalle-panuelo	77ae37dc-26d4-458c-a18f-a689731ff8f3
+detalle-cinturon	8ca981b8-0a94-43cb-a12a-1ba56d6bfb21

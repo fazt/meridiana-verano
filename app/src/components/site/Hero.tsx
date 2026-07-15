@@ -56,7 +56,7 @@ export function Hero() {
           </div>
 
           <div className="mt-10 flex flex-wrap items-center gap-x-10 gap-y-6">
-            <CtaSlab href="#coleccion">Ver la colección</CtaSlab>
+            <CtaSlab to="/tienda">Ver la colección</CtaSlab>
             <CtaBracket href="#lookbook">Lookbook</CtaBracket>
           </div>
         </div>
