@@ -98,6 +98,18 @@ export function SiteFooter() {
             >
               Newsletter
             </Link>
+            <Link
+              to="/cuenta/entrar"
+              className="transition-colors hover:text-ultramarine"
+            >
+              Entrar
+            </Link>
+            <Link
+              to="/cuenta/registro"
+              className="transition-colors hover:text-ultramarine"
+            >
+              Crear cuenta
+            </Link>
           </nav>
         </div>
 

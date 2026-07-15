@@ -14,6 +14,8 @@ import { Route as RobotsDottxtRouteImport } from './routes/robots[.]txt'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as TiendaIndexRouteImport } from './routes/tienda.index'
 import { Route as TiendaSlugRouteImport } from './routes/tienda.$slug'
+import { Route as CuentaRegistroRouteImport } from './routes/cuenta.registro'
+import { Route as CuentaEntrarRouteImport } from './routes/cuenta.entrar'
 
 const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
   id: '/sitemap.xml',
@@ -40,11 +42,23 @@ const TiendaSlugRoute = TiendaSlugRouteImport.update({
   path: '/tienda/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CuentaRegistroRoute = CuentaRegistroRouteImport.update({
+  id: '/cuenta/registro',
+  path: '/cuenta/registro',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CuentaEntrarRoute = CuentaEntrarRouteImport.update({
+  id: '/cuenta/entrar',
+  path: '/cuenta/entrar',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/cuenta/entrar': typeof CuentaEntrarRoute
+  '/cuenta/registro': typeof CuentaRegistroRoute
   '/tienda/$slug': typeof TiendaSlugRoute
   '/tienda/': typeof TiendaIndexRoute
 }
@@ -52,6 +66,8 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/cuenta/entrar': typeof CuentaEntrarRoute
+  '/cuenta/registro': typeof CuentaRegistroRoute
   '/tienda/$slug': typeof TiendaSlugRoute
   '/tienda': typeof TiendaIndexRoute
 }
@@ -60,19 +76,37 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/cuenta/entrar': typeof CuentaEntrarRoute
+  '/cuenta/registro': typeof CuentaRegistroRoute
   '/tienda/$slug': typeof TiendaSlugRoute
   '/tienda/': typeof TiendaIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/robots.txt' | '/sitemap.xml' | '/tienda/$slug' | '/tienda/'
+  fullPaths:
+    | '/'
+    | '/robots.txt'
+    | '/sitemap.xml'
+    | '/cuenta/entrar'
+    | '/cuenta/registro'
+    | '/tienda/$slug'
+    | '/tienda/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/robots.txt' | '/sitemap.xml' | '/tienda/$slug' | '/tienda'
+  to:
+    | '/'
+    | '/robots.txt'
+    | '/sitemap.xml'
+    | '/cuenta/entrar'
+    | '/cuenta/registro'
+    | '/tienda/$slug'
+    | '/tienda'
   id:
     | '__root__'
     | '/'
     | '/robots.txt'
     | '/sitemap.xml'
+    | '/cuenta/entrar'
+    | '/cuenta/registro'
     | '/tienda/$slug'
     | '/tienda/'
   fileRoutesById: FileRoutesById
@@ -81,6 +115,8 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   RobotsDottxtRoute: typeof RobotsDottxtRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
+  CuentaEntrarRoute: typeof CuentaEntrarRoute
+  CuentaRegistroRoute: typeof CuentaRegistroRoute
   TiendaSlugRoute: typeof TiendaSlugRoute
   TiendaIndexRoute: typeof TiendaIndexRoute
 }
@@ -122,6 +158,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TiendaSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/cuenta/registro': {
+      id: '/cuenta/registro'
+      path: '/cuenta/registro'
+      fullPath: '/cuenta/registro'
+      preLoaderRoute: typeof CuentaRegistroRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cuenta/entrar': {
+      id: '/cuenta/entrar'
+      path: '/cuenta/entrar'
+      fullPath: '/cuenta/entrar'
+      preLoaderRoute: typeof CuentaEntrarRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -129,6 +179,8 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   RobotsDottxtRoute: RobotsDottxtRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
+  CuentaEntrarRoute: CuentaEntrarRoute,
+  CuentaRegistroRoute: CuentaRegistroRoute,
   TiendaSlugRoute: TiendaSlugRoute,
   TiendaIndexRoute: TiendaIndexRoute,
 }

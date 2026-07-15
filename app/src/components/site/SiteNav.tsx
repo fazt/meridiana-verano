@@ -57,9 +57,23 @@ export function SiteNav({ overlay = false }: { overlay?: boolean }) {
           >
             Lookbook
           </Link>
+          <Link
+            to="/cuenta/entrar"
+            className="transition-colors hover:text-ultramarine"
+          >
+            Cuenta
+          </Link>
         </div>
 
-        <CtaTick to="/tienda">Ver la colección</CtaTick>
+        <div className="flex items-center gap-6">
+          <Link
+            to="/cuenta/entrar"
+            className="text-xs tracking-[0.14em] uppercase transition-colors hover:text-ultramarine md:hidden"
+          >
+            Cuenta
+          </Link>
+          <CtaTick to="/tienda">Ver la colección</CtaTick>
+        </div>
       </nav>
     </header>
   );

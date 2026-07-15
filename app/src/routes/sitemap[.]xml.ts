@@ -23,6 +23,8 @@ export const Route = createFileRoute('/sitemap.xml')({
           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
           entry('/', '1.0', 'weekly'),
           entry('/tienda', '0.9', 'weekly'),
+          entry('/cuenta/entrar', '0.5', 'monthly'),
+          entry('/cuenta/registro', '0.5', 'monthly'),
           // Every product page is a real, indexable URL. Filtered catalog views
           // are deliberately absent: they are the same twelve pieces in another
           // order, so listing them would only invite duplicate-content crawling.
