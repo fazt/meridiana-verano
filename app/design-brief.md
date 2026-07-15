@@ -169,6 +169,12 @@ D1 here because there is nothing to persist: no cart, no stock, no accounts.
 home (mark only, since the hero's wall carries the name) and ruled/in-flow
 everywhere else (wordmark, since nothing else carries it there).
 
+**Nav mobile collapse.** The two section anchors drop below `md`; the catalog CTA
+does not. Hiding the CTA too, as the first pass did, left phones with no route to
+`/tienda` at all once the catalog stopped being a scroll target on the home page.
+Three destinations do not earn a hamburger, and the footer already lists the
+anchors, so the compact tick simply stays.
+
 **Site-wide chrome.** `SmoothScroll` and `MeridianRail` moved to `__root`, so
 the catalog cannot drift into feeling like a different site.
 

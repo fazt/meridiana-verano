@@ -11,6 +11,12 @@ import { CtaTick } from "./cta/CtaTick";
 //   one column reads as a mistake rather than as identity.
 // - default (every other page): in flow, ruled off, and carrying the wordmark,
 //   because there is no hero signage on those pages to carry it instead.
+//
+// Mobile collapse (declared, per the craft floor): the two section anchors drop
+// below md and the CTA does not. Those anchors point at home-page sections the
+// footer also lists, but the CTA is the only route to the catalog, and hiding it
+// left phones with no way to reach /tienda at all. Three destinations do not
+// earn a hamburger; the compact tick fits a 360px bar next to the mark.
 export function SiteNav({ overlay = false }: { overlay?: boolean }) {
   return (
     <header
@@ -53,9 +59,7 @@ export function SiteNav({ overlay = false }: { overlay?: boolean }) {
           </Link>
         </div>
 
-        <div className="hidden md:block">
-          <CtaTick to="/tienda">Ver la colección</CtaTick>
-        </div>
+        <CtaTick to="/tienda">Ver la colección</CtaTick>
       </nav>
     </header>
   );
