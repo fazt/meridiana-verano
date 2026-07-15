@@ -1,5 +1,6 @@
-import { Link } from "@tanstack/react-router";
+import { Link, useRouter, useRouteContext } from "@tanstack/react-router";
 import { CtaTick } from "./cta/CtaTick";
+import { signOut } from "../../lib/api/auth.functions";
 
 // Single-line nav, 72px tall at desktop, per the craft floor's ≤80px rule.
 // The anchors are plain navigation; the one CTA garment here is CtaTick.
@@ -13,11 +14,19 @@ import { CtaTick } from "./cta/CtaTick";
 //   because there is no hero signage on those pages to carry it instead.
 //
 // Mobile collapse (declared, per the craft floor): the two section anchors drop
-// below md and the CTA does not. Those anchors point at home-page sections the
-// footer also lists, but the CTA is the only route to the catalog, and hiding it
-// left phones with no way to reach /tienda at all. Three destinations do not
-// earn a hamburger; the compact tick fits a 360px bar next to the mark.
+// below md and the account link and CTA do not. Those anchors point at
+// home-page sections the footer also lists, but the CTA is the only route to the
+// catalog, and hiding it left phones with no way to reach /tienda at all. Three
+// destinations do not earn a hamburger.
 export function SiteNav({ overlay = false }: { overlay?: boolean }) {
+  const { user } = useRouteContext({ from: "__root__" });
+  const router = useRouter();
+
+  async function onSignOut() {
+    await signOut();
+    await router.invalidate();
+  }
+
   return (
     <header
       className={
@@ -57,21 +66,34 @@ export function SiteNav({ overlay = false }: { overlay?: boolean }) {
           >
             Lookbook
           </Link>
-          <Link
-            to="/cuenta/entrar"
-            className="transition-colors hover:text-ultramarine"
-          >
-            Cuenta
-          </Link>
         </div>
 
-        <div className="flex items-center gap-6">
-          <Link
-            to="/cuenta/entrar"
-            className="text-xs tracking-[0.14em] uppercase transition-colors hover:text-ultramarine md:hidden"
-          >
-            Cuenta
-          </Link>
+        <div className="flex items-center gap-5 md:gap-6">
+          {user ? (
+            <>
+              {user.isAdmin ? (
+                <Link
+                  to="/panel"
+                  className="text-xs tracking-[0.14em] text-ultramarine uppercase transition-opacity hover:opacity-60"
+                >
+                  Panel
+                </Link>
+              ) : null}
+              <button
+                onClick={onSignOut}
+                className="text-xs tracking-[0.14em] uppercase transition-colors hover:text-ultramarine"
+              >
+                Salir
+              </button>
+            </>
+          ) : (
+            <Link
+              to="/cuenta/entrar"
+              className="text-xs tracking-[0.14em] uppercase transition-colors hover:text-ultramarine"
+            >
+              Cuenta
+            </Link>
+          )}
           <CtaTick to="/tienda">Ver la colección</CtaTick>
         </div>
       </nav>

@@ -7,10 +7,10 @@ import { ProductCard } from "../components/site/ProductCard";
 import {
   CATEGORIES,
   MATERIALS,
-  products,
   type Category,
   type Material,
 } from "../components/site/data";
+import { listProducts } from "../lib/api/catalog.functions";
 
 type TiendaSearch = {
   q?: string;
@@ -21,6 +21,9 @@ type TiendaSearch = {
 // Filters live in the URL, not in component state. That means the server renders
 // the filtered result on first paint, a filtered view is a shareable link, and
 // the back button walks the filter history the way a visitor expects.
+//
+// The filtering itself runs in Postgres (see catalog.functions.ts), so the route
+// only ever holds the rows it is about to draw.
 export const Route = createFileRoute("/tienda/")({
   validateSearch: (search: Record<string, unknown>): TiendaSearch => {
     const q = typeof search.q === "string" ? search.q.trim() : "";
@@ -32,13 +35,15 @@ export const Route = createFileRoute("/tienda/")({
       material: MATERIALS.includes(material) ? material : undefined,
     };
   },
+  loaderDeps: ({ search }) => search,
+  loader: ({ deps }) => listProducts({ data: deps }),
   head: () => ({
     meta: [
       { title: "La colección | Meridiana" },
       {
         name: "description",
         content:
-          "Doce piezas de verano en lino, algodón, rafia, acetato y cuero. Filtra por tipo y material.",
+          "Piezas de verano en lino, algodón, rafia, acetato y cuero. Filtra por tipo y material.",
       },
       { property: "og:title", content: "La colección | Meridiana" },
     ],
@@ -46,17 +51,13 @@ export const Route = createFileRoute("/tienda/")({
   component: Tienda,
 });
 
-const matches = (
-  haystack: string[],
-  needle: string,
-): boolean => haystack.join(" ").toLowerCase().includes(needle.toLowerCase());
-
 function Tienda() {
   const { q, categoria, material } = Route.useSearch();
+  const results = Route.useLoaderData();
   const navigate = useNavigate({ from: "/tienda/" });
 
   // Seeded from the URL, so the server's markup and the first client render
-  // agree. Typing filters immediately and the URL catches up behind it.
+  // agree. Typing pushes the term into the URL, which re-runs the loader.
   const [term, setTerm] = useState(q ?? "");
 
   useEffect(() => {
@@ -66,23 +67,11 @@ function Tienda() {
         search: (prev) => ({ ...prev, q: term.trim() || undefined }),
         replace: true,
       });
-    }, 250);
+    }, 300);
     return () => window.clearTimeout(id);
   }, [term, q, navigate]);
 
-  const results = products.filter((product) => {
-    if (categoria && product.category !== categoria) return false;
-    if (material && product.material !== material) return false;
-    if (term.trim()) {
-      return matches(
-        [product.name, product.material, product.materialDetail, product.summary],
-        term.trim(),
-      );
-    }
-    return true;
-  });
-
-  const filtered = Boolean(term.trim() || categoria || material);
+  const filtered = Boolean(q || categoria || material);
 
   return (
     <>
@@ -94,7 +83,7 @@ function Tienda() {
             Verano 2026
           </p>
           <h1 className="mt-5 max-w-[12ch] font-display text-4xl leading-[0.98] tracking-tighter md:text-6xl">
-            Doce piezas
+            La colección
           </h1>
           <p className="mt-6 max-w-[52ch] text-base leading-relaxed text-ink/70">
             Todo lo que hacemos para el verano, en cinco materiales. Nada más.
@@ -131,7 +120,7 @@ function Tienda() {
                   type="search"
                   value={term}
                   onChange={(event) => setTerm(event.target.value)}
-                  placeholder="Lino, sombrero, 68"
+                  placeholder="Lino, sombrero, rafia"
                   className="mt-3 w-full border-b border-ink/30 bg-transparent pb-2 text-base transition-colors placeholder:text-ink/35 focus:border-ultramarine focus:outline-none"
                 />
               </div>
@@ -139,8 +128,7 @@ function Tienda() {
 
             <div className="mt-8 flex items-center gap-4 border-t border-ink/15 pt-5">
               <p className="text-sm tabular-nums text-ink/55">
-                {results.length}{" "}
-                {results.length === 1 ? "pieza" : "piezas"}
+                {results.length} {results.length === 1 ? "pieza" : "piezas"}
               </p>
               {filtered ? (
                 <Link

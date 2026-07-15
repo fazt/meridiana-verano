@@ -13,7 +13,9 @@ import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as RobotsDottxtRouteImport } from './routes/robots[.]txt'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as TiendaIndexRouteImport } from './routes/tienda.index'
+import { Route as PanelIndexRouteImport } from './routes/panel.index'
 import { Route as TiendaSlugRouteImport } from './routes/tienda.$slug'
+import { Route as PanelSuscriptoresRouteImport } from './routes/panel.suscriptores'
 import { Route as CuentaRegistroRouteImport } from './routes/cuenta.registro'
 import { Route as CuentaEntrarRouteImport } from './routes/cuenta.entrar'
 
@@ -37,9 +39,19 @@ const TiendaIndexRoute = TiendaIndexRouteImport.update({
   path: '/tienda/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PanelIndexRoute = PanelIndexRouteImport.update({
+  id: '/panel/',
+  path: '/panel/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const TiendaSlugRoute = TiendaSlugRouteImport.update({
   id: '/tienda/$slug',
   path: '/tienda/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PanelSuscriptoresRoute = PanelSuscriptoresRouteImport.update({
+  id: '/panel/suscriptores',
+  path: '/panel/suscriptores',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CuentaRegistroRoute = CuentaRegistroRouteImport.update({
@@ -59,7 +71,9 @@ export interface FileRoutesByFullPath {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/cuenta/entrar': typeof CuentaEntrarRoute
   '/cuenta/registro': typeof CuentaRegistroRoute
+  '/panel/suscriptores': typeof PanelSuscriptoresRoute
   '/tienda/$slug': typeof TiendaSlugRoute
+  '/panel/': typeof PanelIndexRoute
   '/tienda/': typeof TiendaIndexRoute
 }
 export interface FileRoutesByTo {
@@ -68,7 +82,9 @@ export interface FileRoutesByTo {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/cuenta/entrar': typeof CuentaEntrarRoute
   '/cuenta/registro': typeof CuentaRegistroRoute
+  '/panel/suscriptores': typeof PanelSuscriptoresRoute
   '/tienda/$slug': typeof TiendaSlugRoute
+  '/panel': typeof PanelIndexRoute
   '/tienda': typeof TiendaIndexRoute
 }
 export interface FileRoutesById {
@@ -78,7 +94,9 @@ export interface FileRoutesById {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/cuenta/entrar': typeof CuentaEntrarRoute
   '/cuenta/registro': typeof CuentaRegistroRoute
+  '/panel/suscriptores': typeof PanelSuscriptoresRoute
   '/tienda/$slug': typeof TiendaSlugRoute
+  '/panel/': typeof PanelIndexRoute
   '/tienda/': typeof TiendaIndexRoute
 }
 export interface FileRouteTypes {
@@ -89,7 +107,9 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/cuenta/entrar'
     | '/cuenta/registro'
+    | '/panel/suscriptores'
     | '/tienda/$slug'
+    | '/panel/'
     | '/tienda/'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -98,7 +118,9 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/cuenta/entrar'
     | '/cuenta/registro'
+    | '/panel/suscriptores'
     | '/tienda/$slug'
+    | '/panel'
     | '/tienda'
   id:
     | '__root__'
@@ -107,7 +129,9 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/cuenta/entrar'
     | '/cuenta/registro'
+    | '/panel/suscriptores'
     | '/tienda/$slug'
+    | '/panel/'
     | '/tienda/'
   fileRoutesById: FileRoutesById
 }
@@ -117,7 +141,9 @@ export interface RootRouteChildren {
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   CuentaEntrarRoute: typeof CuentaEntrarRoute
   CuentaRegistroRoute: typeof CuentaRegistroRoute
+  PanelSuscriptoresRoute: typeof PanelSuscriptoresRoute
   TiendaSlugRoute: typeof TiendaSlugRoute
+  PanelIndexRoute: typeof PanelIndexRoute
   TiendaIndexRoute: typeof TiendaIndexRoute
 }
 
@@ -151,11 +177,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TiendaIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/panel/': {
+      id: '/panel/'
+      path: '/panel'
+      fullPath: '/panel/'
+      preLoaderRoute: typeof PanelIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/tienda/$slug': {
       id: '/tienda/$slug'
       path: '/tienda/$slug'
       fullPath: '/tienda/$slug'
       preLoaderRoute: typeof TiendaSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/panel/suscriptores': {
+      id: '/panel/suscriptores'
+      path: '/panel/suscriptores'
+      fullPath: '/panel/suscriptores'
+      preLoaderRoute: typeof PanelSuscriptoresRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/cuenta/registro': {
@@ -181,7 +221,9 @@ const rootRouteChildren: RootRouteChildren = {
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   CuentaEntrarRoute: CuentaEntrarRoute,
   CuentaRegistroRoute: CuentaRegistroRoute,
+  PanelSuscriptoresRoute: PanelSuscriptoresRoute,
   TiendaSlugRoute: TiendaSlugRoute,
+  PanelIndexRoute: PanelIndexRoute,
   TiendaIndexRoute: TiendaIndexRoute,
 }
 export const routeTree = rootRouteImport

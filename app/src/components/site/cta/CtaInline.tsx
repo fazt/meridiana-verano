@@ -1,12 +1,13 @@
 import { useState, type FormEvent } from "react";
+import { subscribe } from "../../../lib/api/catalog.functions";
 
 // Newsletter garment. The submit lives inside the field itself, chalk on
 // ultramarine, divided by a hairline rather than sitting apart as its own
 // button. One of six distinct CTA garments (design-brief.md).
 //
-// UI-only for now, as scoped: the field validates and runs its full state cycle
-// (idle, sending, sent, error) client-side. It is not wired to storage, so no
-// address is kept anywhere and the confirmation says exactly that.
+// This one is real now: the address is written to newsletter_subscribers. RLS
+// lets anyone insert and nobody but an admin read the list back, so the public
+// key cannot be turned into an email dump.
 
 type Status = "idle" | "sending" | "sent" | "error";
 
@@ -15,15 +16,23 @@ const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 export function CtaInline() {
   const [value, setValue] = useState("");
   const [status, setStatus] = useState<Status>("idle");
+  const [message, setMessage] = useState("");
 
-  function onSubmit(event: FormEvent<HTMLFormElement>) {
+  async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (!EMAIL.test(value.trim())) {
+      setMessage("Ese correo no parece válido. Revísalo y vuelve a intentarlo.");
       setStatus("error");
       return;
     }
     setStatus("sending");
-    window.setTimeout(() => setStatus("sent"), 700);
+    try {
+      await subscribe({ data: { email: value.trim() } });
+      setStatus("sent");
+    } catch {
+      setMessage("No se pudo guardar. Inténtalo de nuevo en un momento.");
+      setStatus("error");
+    }
   }
 
   if (status === "sent") {
@@ -33,8 +42,7 @@ export function CtaInline() {
           Apuntado a las 12:00
         </p>
         <p className="mt-3 text-sm leading-relaxed text-chalk-lit/70">
-          La lista todavía no está conectada, así que esto es solo la vista.
-          Cuando lo esté, la primera carta sale el próximo mediodía.
+          Ya estás en la lista. La primera carta sale el próximo mediodía.
         </p>
       </div>
     );
@@ -76,7 +84,7 @@ export function CtaInline() {
 
       {status === "error" ? (
         <p id="correo-error" className="mt-3 text-left text-sm text-chalk-lit">
-          Ese correo no parece válido. Revísalo y vuelve a intentarlo.
+          {message}
         </p>
       ) : null}
     </form>

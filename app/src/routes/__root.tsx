@@ -12,6 +12,8 @@ import appCss from "../styles.css?url";
 import { reportHiggsfieldError } from "../lib/higgsfield-error-reporting";
 import { SmoothScroll } from "../components/site/SmoothScroll";
 import { MeridianRail } from "../components/site/MeridianRail";
+import { me } from "../lib/api/auth.functions";
+import type { SessionUser } from "../lib/supabase.server";
 // Page metadata (browser <title>/favicon + social og: tags) committed into the
 // repo by the marketplace meta API and read at BUILD time — no runtime fetch.
 // Editing it via the app settings UI rewrites this file and redeploys the app.
@@ -167,9 +169,16 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
   );
 }
 
-export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
+export const Route = createRootRouteWithContext<{
+  queryClient: QueryClient;
+  user?: SessionUser | null;
+}>()({
   // Read the committed page metadata at build time (no runtime fetch).
   head: () => buildHead(appMeta),
+  // The session, resolved once per navigation and handed to every route. Costs
+  // nothing for logged-out visitors: currentUser() short-circuits when there is
+  // no auth cookie to check.
+  beforeLoad: async () => ({ user: await me() }),
   shellComponent: RootShell,
   component: RootComponent,
   notFoundComponent: NotFoundComponent,

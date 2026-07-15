@@ -161,9 +161,49 @@ history. Verified against the built Worker: `?material=Lino` returns exactly the
 four linen pieces in the server's own HTML, and an impossible combination
 server-renders the composed empty state.
 
-**Static by nature, not fixture data.** A twelve-piece seasonal catalog is
-content, so it is served from `data.ts` and filtered in the route. There is no
-D1 here because there is nothing to persist: no cart, no stock, no accounts.
+## Backend (added Phase 9)
+
+The catalog stopped being a file and became a database, because the site now has
+an admin panel and something to persist.
+
+**Supabase, not D1.** Asked for by name. The Worker talks to Postgres over HTTP;
+the platform's D1 binding stays unused and `app.manifest.json` keeps everything
+off.
+
+**The Worker holds the publishable key and nothing else.** No service-role key
+exists anywhere in the app. That is deliberate: with a service key, a bug in a
+handler could read any table, and the code would be the only thing standing
+between a mistake and the whole database. Instead every rule is RLS in Postgres,
+so the app cannot grant itself permissions it was not given:
+
+- the public reads published catalog rows, and may insert a newsletter address;
+- the newsletter list is unreadable except to an admin, or the public key would
+  be an email dump;
+- `admin_emails` has RLS on and zero policies, so it is invisible through the API;
+- writes require `is_admin()`, checked against the caller's own JWT.
+
+Verified against the live project: a registered `cliente` cannot promote itself,
+cannot edit a price, and cannot read a subscriber. An admin can do all three.
+
+**The role is seeded by email, not chosen at signup.** `admin_emails` holds
+`fazt@faztweb.com`; a trigger reads it when the account is created. Nothing a
+client sends can influence the role, and `profiles` grants no self-update of it.
+
+**Sessions are httpOnly cookies written by the server.** `@supabase/ssr` through
+TanStack's cookie helpers, so no token is ever in `localStorage` for a script to
+find. `currentUser()` calls `getUser()` (revalidates) rather than `getSession()`
+(trusts the cookie), and short-circuits with no network call when no auth cookie
+is present, which is almost every visit.
+
+**Email confirmation is OFF** (`enable_confirmations = false`, pushed via
+`supabase config push`). A tradeoff, stated plainly: the project has no SMTP, and
+Supabase's built-in mailer was already rate-limiting a brand-new project, so
+confirmation-on meant nobody could ever finish registering, the admin included.
+The cost is that an address is unverified until real email is configured.
+
+**Latency.** The database is in sa-east-1 and the Worker is on the edge, so every
+render pays a round trip. Reads are issued in parallel per route to make it one
+trip rather than several. A cache would be the next move if this ever mattered.
 
 **Nav variants.** `SiteNav` is one component with two faces: `overlay` on the
 home (mark only, since the hero's wall carries the name) and ruled/in-flow

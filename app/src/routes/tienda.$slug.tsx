@@ -4,7 +4,7 @@ import { SiteNav } from "../components/site/SiteNav";
 import { SiteFooter } from "../components/site/SiteFooter";
 import { ProductCard } from "../components/site/ProductCard";
 import { ProductBuy } from "../components/site/ProductBuy";
-import { findProduct, products } from "../components/site/data";
+import { getProduct, listRelated } from "../lib/api/catalog.functions";
 
 // Social scrapers cannot resolve a root-relative og:image, so a real per-product
 // card needs the origin spelled out. head() runs without the request, so the
@@ -15,21 +15,27 @@ import { findProduct, products } from "../components/site/data";
 const SITE_URL = "https://meridiana-verano.higgsfield.app";
 
 export const Route = createFileRoute("/tienda/$slug")({
-  loader: ({ params }) => {
-    const product = findProduct(params.slug);
+  // An unpublished or deleted piece is a 404, not a blank page: getProduct only
+  // returns published rows, and RLS would refuse the rest anyway.
+  loader: async ({ params }) => {
+    const product = await getProduct({ data: { slug: params.slug } });
     if (!product) throw notFound();
-    return product;
+    const related = await listRelated({
+      data: { category: product.category, exclude: product.slug },
+    });
+    return { product, related };
   },
   head: ({ loaderData }) => {
     if (!loaderData) return {};
-    const title = `${loaderData.name} | Meridiana`;
-    const image = `${SITE_URL}${loaderData.image}`;
+    const { product } = loaderData;
+    const title = `${product.name} | Meridiana`;
+    const image = `${SITE_URL}${product.image}`;
     return {
       meta: [
         { title },
-        { name: "description", content: loaderData.summary },
+        { name: "description", content: product.summary },
         { property: "og:title", content: title },
-        { property: "og:description", content: loaderData.summary },
+        { property: "og:description", content: product.summary },
         { property: "og:image", content: image },
         { name: "twitter:image", content: image },
       ],
@@ -40,12 +46,7 @@ export const Route = createFileRoute("/tienda/$slug")({
 });
 
 function ProductoPage() {
-  const product = Route.useLoaderData();
-
-  // Three more from the same drawer, never the piece you are already reading.
-  const related = products
-    .filter((p) => p.category === product.category && p.slug !== product.slug)
-    .slice(0, 3);
+  const { product, related } = Route.useLoaderData();
 
   return (
     <>

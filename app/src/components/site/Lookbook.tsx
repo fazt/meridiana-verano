@@ -1,5 +1,5 @@
-import { looks } from "./data";
 import { CtaFramed } from "./cta/CtaFramed";
+import type { Look } from "./data";
 
 // Board 4: a horizontal cinema rail. Layered crop frames ride a hairline that
 // runs off the right edge of the viewport, each frame pinned to the hour it was
@@ -9,7 +9,7 @@ import { CtaFramed } from "./cta/CtaFramed";
 // Frames sit at alternating heights: the rail is a timeline, not a row of cards.
 const LIFT = ["md:mt-0", "md:mt-14", "md:mt-6", "md:mt-20"];
 
-export function Lookbook() {
+export function Lookbook({ looks }: { looks: Look[] }) {
   return (
     <section id="lookbook" className="rule-t overflow-hidden py-24 md:py-32">
       <div className="mx-auto max-w-[92rem] px-6 text-center lg:pl-24">
