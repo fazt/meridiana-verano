@@ -2,18 +2,18 @@ import { useRef } from "react";
 import { SiteNav } from "./SiteNav";
 import { CtaSlab } from "./cta/CtaSlab";
 import { CtaBracket } from "./cta/CtaBracket";
-import { useSunSweep } from "./useSunSweep";
+import { HeroScrub } from "./HeroScrub";
 
 // Board 1: massive image-first, restrained type anchored bottom-left over the
-// empty sunlit half of the wall. Carries the Tier-1 grade-shift pair.
+// empty sunlit half of the wall. Carries the Tier-1 scroll scrub.
 export function Hero() {
   const ref = useRef<HTMLElement>(null);
-  useSunSweep(ref);
 
   return (
     <section ref={ref} id="top" className="relative min-h-dvh overflow-hidden">
-      {/* Base: the sunlit grade. Always present, so the type below always has
-          bleached chalk behind it and the first paint is a finished hero. */}
+      {/* Base layer. Always rendered, so the hero is a finished composition
+          before any JS runs, under reduced motion, and in a headless shot. The
+          scrub canvas paints over it; it never paints under a blank one. */}
       <img
         src="/assets/hero-sun.webp"
         alt="Hombre con camisa de lino apoyado en un muro de cal bajo el sol de mediodía, su sombra proyectada en ultramar"
@@ -21,15 +21,7 @@ export function Hero() {
         decoding="async"
         className="absolute inset-0 h-full w-full object-cover object-[74%_center] md:object-center"
       />
-      {/* Overlay: the same frame with the sun gone, masked into a pool of shade
-          that follows the pointer. Decorative twin of the image above. */}
-      <img
-        src="/assets/hero-shade.webp"
-        alt=""
-        aria-hidden="true"
-        decoding="async"
-        className="sun-sweep absolute inset-0 h-full w-full object-cover object-[74%_center] md:object-center"
-      />
+      <HeroScrub sectionRef={ref} />
 
       {/* Mobile-only scrim: the portrait crop puts the copy over stone rather
           than empty wall, so the type gets its own ground below md. */}

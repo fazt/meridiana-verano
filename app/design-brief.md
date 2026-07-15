@@ -51,38 +51,42 @@ no brass, no amber, no graphite.
 
 ## Tier-1 technique
 
-**B2 — Grade-shift interaction pair.** Two renders of the SAME hero composition:
-one under full noon sun on a bleached limewash wall, one with the sun gone and
-the wall fallen to deep ultramarine shade. The sunlit grade is the base; the
-shaded grade rides on top through a pointer-driven radial mask, so a pool of
-shade follows the visitor's pointer across the wall.
+**A1 — Single-shot hero scrub.** A ~5s cut-free film generated from the approved
+hero still (`seedance_2_0`, the still fed in as `--start-image`): the camera
+pushes in almost imperceptibly while the sun descends, so the man's hard
+ultramarine cast shadow lengthens and swings across the limewash. Cut to 101
+frames at 20fps and bound to the hero's scroll progress on a canvas, so the
+visitor's scroll literally plays the film.
 
-**Direction (revised in Phase 3, was: shade base with a sun spotlight).** Two
-reasons to invert it. First, contrast: the hero's ink headline sits bottom-left
-over the wall, and a shade base puts ink type on `#161f6b`, which fails WCAG AA.
-With a sunlit base the type always has bleached chalk behind it, exactly as
-board 1 draws it. Second, concept: with the pointer casting the shadow rather
-than the light, the visitor becomes the GNOMON, and the mechanic states the
-headline back verbatim. "El verano se mide por su sombra" is the shadow they are
-dragging.
+**Revised (Phase 7, was: B2 grade-shift interaction pair).** The user asked for a
+hero video, and one Tier-1 per page means the pointer-driven shade pool and a
+film cannot both carry the hero. The scrub wins on its own merits: it is what
+`asset-system.md` §7 prescribes for cinema tier, and it pays the spine off harder
+than B2 did. Scrolling now advances TIME, the sun moves because time moves, and
+the page becomes the sundial rather than merely depicting one. B2's pointer
+mask, `hero-shade`, and `useSunSweep` are removed rather than left dormant.
 
-**Why this spine:** the site is an instrument that measures the sun by reading
-its shadow, and this mechanic hands the visitor the shadow-caster. Their input IS
-the gnomon, and the garment visibly changes character as the shade crosses it.
-The mechanic is the subject.
+**Why this spine:** a meridiana measures the sun by the shadow it throws, and a
+sundial only reads if time passes. Scroll is the visitor's control over time
+here; the shadow answers to it. The mechanic is the instrument working.
 
-**Text-zone clamp (hard).** The pointer maps to `--sx` clamped to 34..96 and
-`--sy` to 22..78, so the pool of shade never reaches the bottom-left type. The
-pool still tracks the pointer everywhere on the hero, so it never reads as dead;
-it simply cannot darken the copy underneath itself.
+**Text-zone protection (hard, carried over from B2).** The film was re-rolled
+with the framing named explicitly: the shadow stays inside the right two thirds
+and the left third holds clean bleached plaster from frame 1 to frame 101. The
+ink headline therefore has chalk behind it at every point of the scrub, not just
+at rest. The first take was rejected for two faults, a grey cast shadow (against
+the locked palette's whole defense) and a silhouette sweeping the type zone.
 
-**Cinema compliance:** an interactive layered-depth technique, driven by user
-input every frame. No autoplay loop anywhere on the page.
+**Cinema compliance:** the interactive scrub, driven by scroll every frame. No
+autoplay loop anywhere on the page.
 
-**Mobile / reduced-motion degradation:** on coarse pointers the sweep rebinds to
-scroll progress across the hero (scroll drags the shade), held to the upper right
-so the bottom-anchored copy stays lit. Reduced motion renders the sunlit grade,
-composed and static, with no mask and no pin.
+**No pin (deliberate).** The scrub binds to the hero's own 100dvh of scroll
+(`start: top top`, `end: bottom top`). No GSAP pin and no sticky wrapper, so no
+pin-spacer and no dead band in a full-page screenshot.
+
+**Reduced motion / no JS:** the hero's `<img>` of the approved still is the base
+layer and always renders; the canvas paints over it only once frames load. With
+reduced motion nothing is fetched and the composed still is what you get.
 
 ## Anti-convergence ledger
 
@@ -94,7 +98,7 @@ sea, cast shadow):
 2. **Type pairing** — Cabinet Grotesk + Inter Tight.
 3. **Hero architecture** — massive image-first, image-as-canvas, restrained text
    bottom-left. Explicitly not left-text/right-image.
-4. **Tier-1** — B2 grade-shift interaction pair.
+4. **Tier-1** — A1 single-shot hero scrub.
 5. **CTA garment set** — six distinct garments, listed below, zero overlap.
 6. **Corner/border language** — all-sharp, radius 0 everywhere, hairline rules.
    An instrument has no rounded corners and the meridian line is a hairline.
@@ -134,8 +138,9 @@ bento collapses to a single column in source order.
 
 ## Asset plan
 
-- **Hero interaction pair:** `hero-shade` + `hero-sun`, identical composition,
-  re-graded from the same base so the mask crossfade registers.
+- **Hero still:** `hero-sun`, the base layer and the scrub's poster.
+- **Hero film:** ~5s `seedance_2_0` clip from that still, cut to 101 webp frames
+  at 20fps in `public/frames/hero/` (~4.4MB).
 - **Section plates:** limewash plaster macro, linen weave macro.
 - **Content imagery:** 6 product shots (one per grid item), 3 lookbook frames,
   1 accessories lifestyle plate.
@@ -143,7 +148,8 @@ bento collapses to a single column in source order.
   sizing) in ultramarine on a shared grid, background-removed.
 - **Logo family:** meridian monogram + wordmark, favicon kit derived from it.
 - **OG / launch cover:** branded 3:2 cover plus the capsule-masked OG card.
-- **No hero video:** the Tier-1 is B2, so there is no film to scrub and no loop.
+- **No ambient loop:** the film exists only as scrub frames. Nothing on the page
+  plays on its own.
 
 ## CTA inventory
 

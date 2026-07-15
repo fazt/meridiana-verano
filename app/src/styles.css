@@ -153,39 +153,6 @@
     border-bottom: 1px solid var(--rule);
   }
 
-  /* The Tier-1 mechanic's mask. The sunlit grade is the base layer; this masks
-   * the shaded grade into a pool that follows the pointer, so the visitor is the
-   * gnomon dragging its shadow across the wall.
-   *
-   * --sx/--sy default to the composed rest position (the shade sitting on the
-   * figure), so the hero paints finished during SSR and in a headless
-   * screenshot. useSunSweep only moves them. */
-  .sun-sweep {
-    --sx: 78;
-    --sy: 46;
-    -webkit-mask-image: radial-gradient(
-      circle 32vmax at calc(var(--sx) * 1%) calc(var(--sy) * 1%),
-      #000 0%,
-      #000 26%,
-      transparent 68%
-    );
-    mask-image: radial-gradient(
-      circle 32vmax at calc(var(--sx) * 1%) calc(var(--sy) * 1%),
-      #000 0%,
-      #000 26%,
-      transparent 68%
-    );
-  }
-
-  /* Reduced motion: the composed sunlit grade, static, no mask, no pin. */
-  @media (prefers-reduced-motion: reduce) {
-    .sun-sweep {
-      -webkit-mask-image: none;
-      mask-image: none;
-      opacity: 0;
-    }
-  }
-
   /* Limewash plaster ground: the generated plate tinted into the chalk so
    * sections are never a flat CSS fill. */
   .plaster {
